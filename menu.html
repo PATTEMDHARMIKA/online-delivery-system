@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('bgmenu.png') no-repeat;
+            background-size: cover;
+        }
+        .menu-item {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px;
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Our Menu</h1>
+    <div id="menu"></div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAqyB8svjeu2iyTHRHM40HYMtLjjtsTDts",
+            authDomain: "online-delivery-system-28147.firebaseapp.com",
+            projectId: "online-delivery-system-28147",
+            storageBucket: "online-delivery-system-28147.appspot.com",
+            messagingSenderId: "618660101868",
+            appId: "1:618660101868:web:d67f078a4f53ca9b2b2fc9",
+            measurementId: "G-0PJE1V4GYQ"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Fetch menu items from Firestore
+        async function loadMenu() {
+            const menuContainer = document.getElementById('menu');
+            const querySnapshot = await getDocs(collection(db, "menuItems"));
+
+            querySnapshot.forEach((doc) => {
+                const item = doc.data();
+                const menuItemDiv = document.createElement('div');
+                menuItemDiv.className = 'menu-item';
+                menuItemDiv.innerHTML = `
+                    <h2>${item.name}</h2>
+                    <p>Price: $${item.price}</p>
+                    <p>Description: ${item.description}</p>
+                `;
+                menuContainer.appendChild(menuItemDiv);
+            });
+        }
+
+        // Load menu on page load
+        window.onload = loadMenu;
+    </script>
+</body>
+</html>

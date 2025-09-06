@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+
+    <h1>Welcome to Online Delivery System</h1>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-analytics.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAqyB8svjeu2iyTHRHM40HYMtLjtTsTDts",
+            authDomain: "online-delivery-system-28147.firebaseapp.com",
+            projectId: "online-delivery-system-28147",
+            storageBucket: "online-delivery-system-28147.appspot.com",
+            messagingSenderId: "618660101868",
+            appId: "1:618660101868:web:d67f087a84f53ca9b2b2fc9",
+            measurementId: "G-0PJE1V4GYQ"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+
+        console.log("Firebase initialized!");
+    </script>
+
+</body>
+</html>
